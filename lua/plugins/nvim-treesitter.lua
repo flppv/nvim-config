@@ -25,6 +25,9 @@ local M = {
     ignore_install = {},
   },
   config = function(_, opts)
+    if vim.fn.has("nvim-0.13") == 1 then
+      require("treesitter_compat").setup()
+    end
     require("nvim-treesitter.configs").setup(opts)
   end,
 }
